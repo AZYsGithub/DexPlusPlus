@@ -482,10 +482,32 @@ Main = (function()
 			if game:GetService("RunService"):IsStudio() then return function() error("Cannot run in Roblox Studio!") end end
 			local Params = {
 				RepoURL = "https://raw.githubusercontent.com/luau/SynSaveInstance/main/",
+				BackupURL = "https://codeberg.org/phoriah/UniversalSynSaveInstance/raw/branch/main/",
+				BackupURL_2 = "https://raw.githubusercontent.com/rbxlx/SynSaveInstance/main/",
 				SSI = "saveinstance",
 			}
-			local synsaveinstance = loadstring(oldgame:HttpGet(Params.RepoURL .. Params.SSI .. ".luau", true), Params.SSI)()
-		
+
+			local urls = { Params.RepoURL, Params.BackupURL, Params.BackupURL_2 }
+			local synsaveinstance
+
+			for _, url in ipairs(urls) do
+				local success, result = pcall(function()
+					local scriptContent = oldgame:HttpGet(url .. Params.SSI .. ".luau", true)
+					return loadstring(scriptContent, Params.SSI)()
+				end)
+
+				if success and type(result) == "function" then
+					synsaveinstance = result
+					break
+				end
+			end
+
+			if type(synsaveinstance) ~= "function" then
+				local dummy = function() end
+				getgenv().saveinstance = dummy
+				return dummy
+			end
+				
 			local function wrappedsaveinstance(obj, filepath, options)
 				options["FilePath"] = filepath
 				--options["ReadMe"] = false
