@@ -3832,9 +3832,10 @@ local function main()
 			[12] = "Bool",
 			[13] = "Function",
 			[14] = "Local",
-			[15] = "Self",
-			[16] = "FunctionName",
-			[17] = "Bracket"
+			[15] = "Const",
+			[16] = "Self",
+			[17] = "FunctionName",
+			[18] = "Bracket"
 		}
 
 		local specialKeywordsTypes = {
@@ -3843,7 +3844,8 @@ local function main()
 			["false"] = 12,
 			["function"] = 13,
 			["local"] = 14,
-			["self"] = 15
+			["const"] = 15,
+			["self"] = 16
 		}
 
 		local keywords = {
