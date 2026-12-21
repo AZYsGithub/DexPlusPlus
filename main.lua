@@ -107,6 +107,7 @@ DefaultSettings = (function()
 				Bool = rgb(255,198,0),
 				Function = rgb(248,109,124),
 				Local = rgb(248,109,124),
+				Const = rgb(248,109,124),
 				Self = rgb(248,109,124),
 				FunctionName = rgb(253,251,172),
 				Bracket = rgb(204,204,204)
